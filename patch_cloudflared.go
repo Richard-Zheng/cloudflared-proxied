@@ -89,7 +89,7 @@ func prepare(source string) ([]change, error) {
 		{path: "cmd/cloudflared/main.go", function: "main", hook: "proxyenv.ConfigureDNS()"},
 		{path: "connection/protocol.go", function: "NewProtocolSelector", params: map[string]string{"protocolFlag": "string"},
 			hook: "if proxyenv.Enabled() {\nprotocolFlag = HTTP2.String()\n}"},
-		{path: "cmd/cloudflared/tunnel/cmd.go", function: "runPrechecks", hook: "if proxyenv.Enabled() {\nreturn\n}"},
+		{path: "cmd/cloudflared/tunnel/cmd.go", function: "runPrechecks", hook: "if proxyenv.Enabled() {\nreturn prechecks.Report{}\n}"},
 		{path: "edgediscovery/dial.go", function: "DialEdge", dial: true},
 		{path: "edgediscovery/allregions/discovery.go", function: "lookupSRVWithDOT",
 			params: map[string]string{"srvService": "string", "srvProto": "string", "srvName": "string"},
